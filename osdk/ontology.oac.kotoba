@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4322
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.plumbinghvacinstallation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4322")
+  (:iri-base "https://itonami.cloud/ns/plumbing-hvac-installation#")
+
+  (class :plumbing-hvac-installation/InstallationPermit
+    (:extends [:kotoba/Resource])
+    (:implements [:plumbing-hvac-installation/DomainGovernedArtifact])
+    (:primary-key :plumbing-hvac-installation/permitId)
+    (:required [:plumbing-hvac-installation/permitId :plumbing-hvac-installation/jurisdiction :plumbing-hvac-installation/scopeDescription :plumbing-hvac-installation/issuedAt :plumbing-hvac-installation/expiresAt :plumbing-hvac-installation/isActive :plumbing-hvac-installation/jobId])
+    (:invariant "High-risk and safety-critical actions must receive human sign-off before execution; the governor cannot bypass inspection requirements.")
+    (:meaning "Independent governance actor that gates robot-proposed actions; never commissions installations itself."))
+
+  (class :plumbing-hvac-installation/InstallationJob
+    (:extends [:kotoba/Resource])
+    (:implements [:plumbing-hvac-installation/DomainGovernedArtifact])
+    (:primary-key :plumbing-hvac-installation/jobId)
+    (:required [:plumbing-hvac-installation/jobId :plumbing-hvac-installation/robotId :plumbing-hvac-installation/phase :plumbing-hvac-installation/riskLevel :plumbing-hvac-installation/startedAt :plumbing-hvac-installation/completedAt :plumbing-hvac-installation/isGovernorApproved :plumbing-hvac-installation/licenseId])
+    (:invariant "No installation job may proceed outside the scope authorized by its associated permit and trade license.")
+    (:meaning "Defines the boundary of work a licensed tradesperson or robot may perform under a given permit and license."))
+
+  (class :plumbing-hvac-installation/InspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:plumbing-hvac-installation/DomainGovernedArtifact])
+    (:primary-key :plumbing-hvac-installation/inspectionId)
+    (:required [:plumbing-hvac-installation/inspectionId :plumbing-hvac-installation/inspectorId :plumbing-hvac-installation/result :plumbing-hvac-installation/findings :plumbing-hvac-installation/inspectedAt :plumbing-hvac-installation/requiresReinspection :plumbing-hvac-installation/jobId])
+    (:invariant "Every installation job must be associated with a robot unit; no job may be marked complete without governor approval.")
+    (:meaning "Foundational constraint that all physical domain work is performed by robots under actor proposal and governor gating."))
+
+  (class :plumbing-hvac-installation/CommissioningRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:plumbing-hvac-installation/DomainGovernedArtifact])
+    (:primary-key :plumbing-hvac-installation/commissioningId)
+    (:required [:plumbing-hvac-installation/commissioningId :plumbing-hvac-installation/signedOffBy :plumbing-hvac-installation/systemType :plumbing-hvac-installation/commissionedAt :plumbing-hvac-installation/pressureTestResult :plumbing-hvac-installation/isFinal :plumbing-hvac-installation/jobId])
+    (:invariant "CommissioningRecord.signedOffBy must be non-null for any systemType involving gas lines or pressure systems.")
+    (:meaning "Enforces that no installation is commissioned until it has passed inspection and, for safety-critical systems, received human sign-off."))
+
+  (class :plumbing-hvac-installation/TradeLicense
+    (:extends [:kotoba/Resource])
+    (:implements [:plumbing-hvac-installation/DomainGovernedArtifact])
+    (:primary-key :plumbing-hvac-installation/licenseId)
+    (:required [:plumbing-hvac-installation/licenseId :plumbing-hvac-installation/licenseeName :plumbing-hvac-installation/tradeCategory :plumbing-hvac-installation/validFrom :plumbing-hvac-installation/validTo :plumbing-hvac-installation/isVerified])
+    (:invariant "An InstallationJob's phase and riskLevel must fall within the scopeDescription of its linked InstallationPermit.")
+    (:meaning "Ensures that the scope of an installation job aligns with the authorized scope of its associated permit."))
+
+  (class :plumbing-hvac-installation/RobotUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:plumbing-hvac-installation/DomainGovernedArtifact])
+    (:primary-key :plumbing-hvac-installation/robotId)
+    (:required [:plumbing-hvac-installation/robotId :plumbing-hvac-installation/model :plumbing-hvac-installation/capabilities :plumbing-hvac-installation/lastCalibratedAt :plumbing-hvac-installation/isOperational :plumbing-hvac-installation/totalJobsCompleted])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A robotic unit capable of performing pipe/duct installation, fitting, or inspection tasks under governor gating."))
+
+  (relation :plumbing-hvac-installation/jobPermit
+    (:from :plumbing-hvac-installation/InstallationJob)
+    (:to :plumbing-hvac-installation/InstallationPermit)
+    (:foreign-key :plumbing-hvac-installation/jobId))
+
+  (relation :plumbing-hvac-installation/jobInspection
+    (:from :plumbing-hvac-installation/InstallationJob)
+    (:to :plumbing-hvac-installation/InspectionRecord)
+    (:foreign-key :plumbing-hvac-installation/jobId))
+
+  (relation :plumbing-hvac-installation/jobCommissioning
+    (:from :plumbing-hvac-installation/InstallationJob)
+    (:to :plumbing-hvac-installation/CommissioningRecord)
+    (:foreign-key :plumbing-hvac-installation/jobId))
+
+  (relation :plumbing-hvac-installation/licenseJob
+    (:from :plumbing-hvac-installation/TradeLicense)
+    (:to :plumbing-hvac-installation/InstallationJob)
+    (:foreign-key :plumbing-hvac-installation/licenseId))
+
+  (relation :plumbing-hvac-installation/robotJob
+    (:from :plumbing-hvac-installation/RobotUnit)
+    (:to :plumbing-hvac-installation/InstallationJob)
+    (:foreign-key :plumbing-hvac-installation/robotId))
+
+  (action :plumbing-hvac-installation/approve-installation-job
+    (:target :plumbing-hvac-installation/InstallationJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Gates an installation job through the Plumbing Trade Governor; safety-critical and high-risk jobs require human sign-off."))
+
+  (action :plumbing-hvac-installation/record-inspection-result
+    (:target :plumbing-hvac-installation/InspectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs the outcome of a regulatory or quality inspection against an installation job."))
+
+  (action :plumbing-hvac-installation/commission-installation
+    (:target :plumbing-hvac-installation/CommissioningRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Formally commissions an installation after passing inspection; requires human sign-off for gas-line or pressure-system work."))
+
+  (action :plumbing-hvac-installation/verify-trade-license
+    (:target :plumbing-hvac-installation/TradeLicense)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validates a trade license against the issuing authority and updates verification status."))
+
+  (action :plumbing-hvac-installation/calibrate-robot-unit
+    (:target :plumbing-hvac-installation/RobotUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Performs calibration on a robot unit and updates the last-calibrated timestamp and operational status."))
+
+)
