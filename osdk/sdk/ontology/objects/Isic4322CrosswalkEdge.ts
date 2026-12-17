@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InstallationJob } from './InstallationJob.js';
+import type { Isic4322ConceptNode } from './Isic4322ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RobotUnit {
+export namespace Isic4322CrosswalkEdge {
   export type PropertyKeys =
-    | 'capabilities'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastCalibratedAt'
-    | 'model'
-    | 'robotId'
-    | 'totalJobsCompleted'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly jobs: InstallationJob.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4322ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Capabilities'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capabilities: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace RobotUnit {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'MappingRelation'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibratedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCalibratedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Model'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly model: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly robotId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalJobsCompleted'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly totalJobsCompleted: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace RobotUnit {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RobotUnit, RobotUnit.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4322CrosswalkEdge, Isic4322CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotUnit.Props = keyof RobotUnit.Props,
-  > = $Osdk.Instance<RobotUnit, OPTIONS, K>;
+    K extends keyof Isic4322CrosswalkEdge.Props = keyof Isic4322CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4322CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotUnit.Props = keyof RobotUnit.Props,
+    K extends keyof Isic4322CrosswalkEdge.Props = keyof Isic4322CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RobotUnit extends $ObjectTypeDefinition {
+export interface Isic4322CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RobotUnit';
-  primaryKeyApiName: 'robotId';
+  apiName: 'Isic4322CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RobotUnit.ObjectSet;
-    props: RobotUnit.Props;
-    linksType: RobotUnit.Links;
-    strictProps: RobotUnit.StrictProps;
-    requiredProps: 'robotId';
-    apiName: 'RobotUnit';
-    description: 'A robotic unit capable of performing pipe/duct installation, fitting, or inspection tasks under governor gating.';
-    displayName: 'Robot Unit';
+    objectSet: Isic4322CrosswalkEdge.ObjectSet;
+    props: Isic4322CrosswalkEdge.Props;
+    linksType: Isic4322CrosswalkEdge.Links;
+    strictProps: Isic4322CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4322CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4322 concepts to external registries.';
+    displayName: 'ISIC-4322 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,42 @@ export interface RobotUnit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      jobs: $ObjectMetadata.Link<InstallationJob, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4322ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'robotId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Capabilities'
+       *   display name: 'CanonicalTargetId'
        */
-      capabilities: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface RobotUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'MappingRelation'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibratedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCalibratedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Model'
+       *   display name: 'RepositoryAnchorId'
        */
-      model: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'TargetConceptCode'
        */
-      robotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalJobsCompleted'
+       *   display name: 'TargetSchemeCode'
        */
-      totalJobsCompleted: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface RobotUnit extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RobotUnit';
+    rid: 'ri.Isic4322CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'robotId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RobotUnit = {
+export const Isic4322CrosswalkEdge = {
   type: 'object',
-  apiName: 'RobotUnit',
+  apiName: 'Isic4322CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'robotId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RobotUnit',
+    rid: 'ri.Isic4322CrosswalkEdge',
   },
-} satisfies RobotUnit & { internalDoNotUseMetadata: { rid: string } } as RobotUnit;
+} satisfies Isic4322CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4322CrosswalkEdge;

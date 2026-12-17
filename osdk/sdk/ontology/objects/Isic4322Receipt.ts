@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InstallationPermit } from './InstallationPermit.js';
-import type { InspectionRecord } from './InspectionRecord.js';
-import type { CommissioningRecord } from './CommissioningRecord.js';
-import type { TradeLicense } from './TradeLicense.js';
-import type { RobotUnit } from './RobotUnit.js';
+import type { Isic4322SchemeEntry } from './Isic4322SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InstallationJob {
+export namespace Isic4322Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isGovernorApproved'
-    | 'jobId'
-    | 'licenseId'
-    | 'phase'
-    | 'riskLevel'
-    | 'robotId'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly commissioning: CommissioningRecord.ObjectSet;
-    readonly inspections: InspectionRecord.ObjectSet;
-    readonly license: $SingleLinkAccessor<TradeLicense>;
-    readonly permit: InstallationPermit.ObjectSet;
-    readonly robot: $SingleLinkAccessor<RobotUnit>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4322SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,45 +70,39 @@ export namespace InstallationJob {
     /**
      *   property status: active
      *
-     *   display name: 'IsGovernorApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isGovernorApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'ReceiptId'
      */
-    readonly jobId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LicenseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly licenseId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Phase'
+     *   display name: 'RootCid'
      */
-    readonly phase: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'SchemeEntryId'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'StorageBackend'
      */
-    readonly robotId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StartedAt'
-     */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -129,38 +115,44 @@ export namespace InstallationJob {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InstallationJob, InstallationJob.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4322Receipt, Isic4322Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstallationJob.Props = keyof InstallationJob.Props,
-  > = $Osdk.Instance<InstallationJob, OPTIONS, K>;
+    K extends keyof Isic4322Receipt.Props = keyof Isic4322Receipt.Props,
+  > = $Osdk.Instance<Isic4322Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstallationJob.Props = keyof InstallationJob.Props,
+    K extends keyof Isic4322Receipt.Props = keyof Isic4322Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InstallationJob extends $ObjectTypeDefinition {
+export interface Isic4322Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InstallationJob';
-  primaryKeyApiName: 'jobId';
+  apiName: 'Isic4322Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InstallationJob.ObjectSet;
-    props: InstallationJob.Props;
-    linksType: InstallationJob.Links;
-    strictProps: InstallationJob.StrictProps;
-    requiredProps: 'jobId';
-    apiName: 'InstallationJob';
-    description: 'A discrete plumbing or HVAC installation task assigned to a robot and governed by the Plumbing Trade Governor.';
-    displayName: 'Installation Job';
+    objectSet: Isic4322Receipt.ObjectSet;
+    props: Isic4322Receipt.Props;
+    linksType: Isic4322Receipt.Links;
+    strictProps: Isic4322Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4322Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4322.';
+    displayName: 'ISIC-4322 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -168,28 +160,24 @@ export interface InstallationJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      commissioning: $ObjectMetadata.Link<CommissioningRecord, true>;
-      inspections: $ObjectMetadata.Link<InspectionRecord, true>;
-      license: $ObjectMetadata.Link<TradeLicense, false>;
-      permit: $ObjectMetadata.Link<InstallationPermit, true>;
-      robot: $ObjectMetadata.Link<RobotUnit, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4322SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'jobId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,45 +205,39 @@ export interface InstallationJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGovernorApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isGovernorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'ReceiptId'
        */
-      jobId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      licenseId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Phase'
+       *   display name: 'RootCid'
        */
-      phase: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'SchemeEntryId'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'StorageBackend'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StartedAt'
-       */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -268,22 +250,28 @@ export interface InstallationJob extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InstallationJob';
+    rid: 'ri.Isic4322Receipt';
     status: 'ACTIVE';
-    titleProperty: 'jobId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InstallationJob = {
+export const Isic4322Receipt = {
   type: 'object',
-  apiName: 'InstallationJob',
+  apiName: 'Isic4322Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'jobId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InstallationJob',
+    rid: 'ri.Isic4322Receipt',
   },
-} satisfies InstallationJob & { internalDoNotUseMetadata: { rid: string } } as InstallationJob;
+} satisfies Isic4322Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4322Receipt;
