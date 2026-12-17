@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InstallationJob } from './InstallationJob.js';
+import type { Isic4322ConceptNode } from './Isic4322ConceptNode.js';
+import type { Isic4322Receipt } from './Isic4322Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CommissioningRecord {
+export namespace Isic4322SchemeEntry {
   export type PropertyKeys =
-    | 'commissionedAt'
-    | 'commissioningId'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFinal'
-    | 'jobId'
-    | 'pressureTestResult'
-    | 'signedOffBy'
-    | 'systemType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly jobs: $SingleLinkAccessor<InstallationJob>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic4322ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic4322Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionedAt'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly commissionedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommissioningId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissioningId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +88,33 @@ export namespace CommissioningRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsFinal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFinal: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PressureTestResult'
+     *   display name: 'RevisionLabel'
      */
-    readonly pressureTestResult: $PropType['double'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignedOffBy'
+     *   display name: 'SchemeCode'
      */
-    readonly signedOffBy: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SystemType'
+     *   display name: 'SchemeEntryId'
      */
-    readonly systemType: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -117,35 +130,35 @@ export namespace CommissioningRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CommissioningRecord, CommissioningRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4322SchemeEntry, Isic4322SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommissioningRecord.Props = keyof CommissioningRecord.Props,
-  > = $Osdk.Instance<CommissioningRecord, OPTIONS, K>;
+    K extends keyof Isic4322SchemeEntry.Props = keyof Isic4322SchemeEntry.Props,
+  > = $Osdk.Instance<Isic4322SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommissioningRecord.Props = keyof CommissioningRecord.Props,
+    K extends keyof Isic4322SchemeEntry.Props = keyof Isic4322SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CommissioningRecord extends $ObjectTypeDefinition {
+export interface Isic4322SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CommissioningRecord';
-  primaryKeyApiName: 'commissioningId';
+  apiName: 'Isic4322SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CommissioningRecord.ObjectSet;
-    props: CommissioningRecord.Props;
-    linksType: CommissioningRecord.Links;
-    strictProps: CommissioningRecord.StrictProps;
-    requiredProps: 'commissioningId';
-    apiName: 'CommissioningRecord';
-    description: 'A record confirming that an installation has been tested, verified, and formally commissioned.';
-    displayName: 'Commissioning Record';
+    objectSet: Isic4322SchemeEntry.ObjectSet;
+    props: Isic4322SchemeEntry.Props;
+    linksType: Isic4322SchemeEntry.Links;
+    strictProps: Isic4322SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic4322SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-4322).';
+    displayName: 'ISIC-4322 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +166,39 @@ export interface CommissioningRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      jobs: $ObjectMetadata.Link<InstallationJob, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic4322ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic4322Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'commissioningId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionedAt'
+       *   display name: 'CanonicalParentScheme'
        */
-      commissionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommissioningId'
+       *   display name: 'CanonicalTargetId'
        */
-      commissioningId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +226,33 @@ export interface CommissioningRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFinal'
+       *   display name: 'OntologyVerificationState'
        */
-      isFinal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'RepositoryAnchorId'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PressureTestResult'
+       *   display name: 'RevisionLabel'
        */
-      pressureTestResult: $PropertyDef<'double', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignedOffBy'
+       *   display name: 'SchemeCode'
        */
-      signedOffBy: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SystemType'
+       *   display name: 'SchemeEntryId'
        */
-      systemType: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +266,21 @@ export interface CommissioningRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CommissioningRecord';
+    rid: 'ri.Isic4322SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'commissioningId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CommissioningRecord = {
+export const Isic4322SchemeEntry = {
   type: 'object',
-  apiName: 'CommissioningRecord',
+  apiName: 'Isic4322SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'commissioningId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CommissioningRecord',
+    rid: 'ri.Isic4322SchemeEntry',
   },
-} satisfies CommissioningRecord & { internalDoNotUseMetadata: { rid: string } } as CommissioningRecord;
+} satisfies Isic4322SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic4322SchemeEntry;

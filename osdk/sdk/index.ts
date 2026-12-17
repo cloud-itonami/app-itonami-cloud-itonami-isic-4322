@@ -1,22 +1,16 @@
-export {
-  approveInstallationJob,
-  calibrateRobotUnit,
-  commissionInstallation,
-  recordInspectionResult,
-  verifyTradeLicense,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CommissioningRecord,
-  InspectionRecord,
-  InstallationJob,
-  InstallationPermit,
-  RobotUnit,
-  TradeLicense,
+  RepositoryAnchor,
+  Isic4322ConceptNode,
+  Isic4322CrosswalkEdge,
+  Isic4322Receipt,
+  Isic4322SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

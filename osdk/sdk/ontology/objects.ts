@@ -1,6 +1,6 @@
-export { CommissioningRecord } from './objects/CommissioningRecord.js';
-export { InspectionRecord } from './objects/InspectionRecord.js';
-export { InstallationJob } from './objects/InstallationJob.js';
-export { InstallationPermit } from './objects/InstallationPermit.js';
-export { RobotUnit } from './objects/RobotUnit.js';
-export { TradeLicense } from './objects/TradeLicense.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic4322ConceptNode } from './objects/Isic4322ConceptNode.js';
+export { Isic4322CrosswalkEdge } from './objects/Isic4322CrosswalkEdge.js';
+export { Isic4322Receipt } from './objects/Isic4322Receipt.js';
+export { Isic4322SchemeEntry } from './objects/Isic4322SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
